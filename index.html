@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام المساعدات الإنسانية - عون</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Ionicons for Icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <ion-icon name="heart-half-outline"></ion-icon>
+                <span>عون</span>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-view="employee-form"><ion-icon name="document-text-outline"></ion-icon> تقديم
+                    مساعدة</li>
+                <li data-view="employee-track"><ion-icon name="search-outline"></ion-icon> متابعة طلباتي</li>
+                <li data-view="admin-dashboard" class="admin-link"><ion-icon name="shield-checkmark-outline"></ion-icon>
+                    لجنة التقييم</li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="user-info">
+                    <img src="https://ui-avatars.com/api/?name=موظف&background=0f3d61&color=fff&rounded=true"
+                        alt="User">
+                    <div>
+                        <span class="user-name">ياسر</span>
+                        <span class="user-role">موظف</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="views-wrapper">
+
+                <!-- View: Submit Request (Employee) -->
+                <section id="employee-form" class="view-section active">
+                    <div class="card form-card">
+                        <div class="card-header">
+                            <h2>تقديم طلب مساعدة إنسانية</h2>
+                            <p>يرجى تعبئة الحقول أدناه بدقة، سيتم مراجعة الطلب من قبل اللجنة المختصة.</p>
+                        </div>
+                        <form id="aid-form">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label>الرقم الوظيفي</label>
+                                    <input type="text" id="emp-id" required placeholder="مثال: 12345">
+                                </div>
+                                <div class="form-group">
+                                    <label>الرتبة / المسمى الوظيفي</label>
+                                    <input type="text" id="emp-rank" required placeholder="مثال: مهندس أول">
+                                </div>
+                                <div class="form-group full-width">
+                                    <label>الاسم الرباعي</label>
+                                    <input type="text" id="emp-name" required placeholder="الاسم الكامل">
+                                </div>
+                                <div class="form-group">
+                                    <label>الحالة الاجتماعية</label>
+                                    <select id="emp-marital" required>
+                                        <option value="" disabled selected>اختر الحالة</option>
+                                        <option value="أعزب">أعزب</option>
+                                        <option value="متزوج">متزوج</option>
+                                        <option value="مطلق">مطلق</option>
+                                        <option value="أرمل">أرمل</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>عدد الأبناء</label>
+                                    <input type="number" id="emp-children" min="0" required placeholder="0">
+                                </div>
+                                <div class="form-group full-width">
+                                    <label>نوع المساعدة المطلوبة</label>
+                                    <select id="aid-type" required>
+                                        <option value="" disabled selected>اختر نوع المساعدة</option>
+                                        <option value="مالية">مساعدة مالية</option>
+                                        <option value="دراسية">مساعدة دراسية (رسوم)</option>
+                                        <option value="أصحاب الهمم">دعم أصحاب الهمم</option>
+                                        <option value="إيجار سكن">مساعدة إيجار سكن</option>
+                                        <option value="علاج">تكاليف علاج</option>
+                                        <option value="أخرى">طلبات أخرى</option>
+                                    </select>
+                                </div>
+                                <div class="form-group full-width" id="attachments-section" style="display: none;">
+                                    <label>المرفقات المطلوبة (بناءً على نوع المساعدة)</label>
+                                    <div id="dynamic-attachments-container" class="form-grid"
+                                        style="gap: 1rem; margin-top: 0.5rem;">
+                                        <!-- Populated by JS -->
+                                    </div>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label>تفاصيل الطلب (أسباب التقديم)</label>
+                                    <textarea id="aid-details" rows="4" required
+                                        placeholder="اشرح حالتك هنا بالتفصيل ليتم تقييمها بصورة صحيحة..."></textarea>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">إرسال الطلب <ion-icon
+                                        name="send-outline"></ion-icon></button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- View: Track Requests (Employee) -->
+                <section id="employee-track" class="view-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>طلباتي السابقة</h2>
+                            <p>تابع حالة طلباتك وتفاصيل المقابلات التي تم تحديدها.</p>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table" id="my-requests-table">
+                                <thead>
+                                    <tr>
+                                        <th>رقم الطلب</th>
+                                        <th>نوع المساعدة</th>
+                                        <th>تاريخ التقديم</th>
+                                        <th>الحالة</th>
+                                        <th>تفاصيل المقابلة / الرد</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- View: Admin Dashboard -->
+                <section id="admin-dashboard" class="view-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>لوحة تقييم الطلبات (لجنة المساعدات)</h2>
+                            <p>استعراض الطلبات الواردة، تقييم الحالة، وتحديد المقابلات عن بُعد.</p>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="data-table" id="admin-requests-table">
+                                <thead>
+                                    <tr>
+                                        <th>رقم الطلب</th>
+                                        <th>الاسم</th>
+                                        <th>الرقم الوظيفي</th>
+                                        <th>نوع المساعدة</th>
+                                        <th>الحالة</th>
+                                        <th>الإجراءات</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Admin Action Modal -->
+    <div id="admin-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>تقييم الطلب <span id="modal-req-id" class="text-accent"></span></h2>
+
+            <div class="modal-details">
+                <p><strong>الاسم:</strong> <span id="modal-name"></span></p>
+                <p><strong>التفاصيل:</strong> <span id="modal-desc"></span></p>
+                <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border-color);">
+                    <p><strong>المرفقات:</strong></p>
+                    <div id="modal-attachments" class="attachments-container"></div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>تحديث حالة الطلب</label>
+                <select id="modal-status">
+                    <option value="تم الاستلام">تم الاستلام</option>
+                    <option value="قيد الدراسة">قيد الدراسة</option>
+                    <option value="مقابلة محددة">مقابلة محددة عن بُعد</option>
+                    <option value="مقبول">مقبول</option>
+                    <option value="مرفوض">مرفوض</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="interview-group" style="display: none;">
+                <label>رابط مقابلة WebEx</label>
+                <input type="text" id="modal-webex" placeholder="https://webex.com/meet/...">
+                <label class="mt-2">تاريخ ووقت المقابلة</label>
+                <input type="datetime-local" id="modal-date">
+            </div>
+
+            <div class="form-actions" style="margin-top:1.5rem">
+                <button id="save-assessment" class="btn btn-primary">حفظ واعتماد <ion-icon
+                        name="checkmark-done-outline"></ion-icon></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <ion-icon name="checkmark-circle-outline"></ion-icon>
+        <span id="toast-msg"></span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
